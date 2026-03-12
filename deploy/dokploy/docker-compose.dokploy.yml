@@ -5,9 +5,9 @@ services:
       dockerfile: deploy/Dockerfile
       target: app
       args:
-        NODE_VERSION: ${NODE_VERSION}
-    image: ${APP_IMAGE_NAME}:${VERSION:-latest}
+        NODE_VERSION: ${NODE_VERSION:-24.12.0}
+    image: ${APP_IMAGE_NAME:-cctv}:${VERSION:-latest}
     environment:
       - NODE_ENV=production
-      - PORT=${PORT}
+      - PORT=${PORT:-8080}
     restart: unless-stopped
