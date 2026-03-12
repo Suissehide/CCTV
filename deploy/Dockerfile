@@ -8,6 +8,8 @@ COPY server.js ./
 COPY index.html ./
 COPY assets/ ./assets/
 
-EXPOSE 8080
+ENV PORT=8080
+
+EXPOSE ${PORT}
 
 CMD ["node", "server.js"]

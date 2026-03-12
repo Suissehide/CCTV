@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+      target: app
+      args:
+        NODE_VERSION: ${NODE_VERSION}
+    image: ${APP_IMAGE_NAME}:${VERSION:-latest}
+    environment:
+      - NODE_ENV=production
+      - PORT=${PORT}
+    restart: unless-stopped
